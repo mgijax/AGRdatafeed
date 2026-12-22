@@ -48,15 +48,9 @@ Options:
 -d dir	Specifies the parent directory where the output directory will be created.
 	Default = current working directory. Overrides OUTPUT_DIR.
 -p pts	Specify which part(s) to run. Argument is a comma-separated list (no spaces) of any of the following:
-	g	Basic gene info
-	a	Allele info
 	v	Allele variant info
-        c       Allele construct info
-	y	Genotype info
 	e	Wildtype expression data
-        h       High-throughput index metadata
 	p	Phenotype annotations
-	d	Disease annotations
 	f	GFF3 gene models
         r       Publications and resources
 	If no -p option is provided, all parts are run.
@@ -340,16 +334,16 @@ function doParts {
     doPart "r" "reference" "publications.py -p all" "ingest/resourcesAndReferences/referenceMetaData.json" '"primaryId"' "REFERENCE"
     doPart "r" "ref_exchange" "publications.py -p pubmed" "ingest/resourcesAndReferences/referenceExchangeMetaData.json" '"pubMedId"' "REF-EXCHANGE"
     #doPart "r" "resource" "publications.py -p resource" "ingest/resourcesAndReferences/resourceMetaData.json" '"primaryId"' "RESOURCE"
-    doPart "g" "BGI" "basicGeneInfo.py" "ingest/gene/geneMetaData.json" '"primaryId"' "BGI"
-    doPart "a" "allele" "alleleInfo.py" "ingest/allele/alleleMetaData.json" '"primaryId"' "ALLELE"
+    #doPart "g" "BGI" "basicGeneInfo.py" "ingest/gene/geneMetaData.json" '"primaryId"' "BGI"
+    #doPart "a" "allele" "alleleInfo.py" "ingest/allele/alleleMetaData.json" '"primaryId"' "ALLELE"
     doPart "v" "variant" "variant.py" "ingest/allele/variantMetaData.json" "" "VARIATION"
-    doPart "c" "construct" "construct.py" "ingest/construct/constructMetaData.json" "" "CONSTRUCT"
-    doPart "y" "AGM" "genotype.py" "ingest/affectedGenomicModel/affectedGenomicModelMetaData.json" "primaryID" "AGM"
+    #doPart "c" "construct" "construct.py" "ingest/construct/constructMetaData.json" "" "CONSTRUCT"
+    #doPart "y" "AGM" "genotype.py" "ingest/affectedGenomicModel/affectedGenomicModelMetaData.json" "primaryID" "AGM"
     doPart "e" "expression" "expression.py" "ingest/expression/wildtypeExpressionMetaDataDefinition.json" '"geneId"' "EXPRESSION"
-    doPart "h" "htExperiment" "htpDataset.py -d experiments" "ingest/htp/dataset/datasetMetaDataDefinition.json" '"datasetId"' "HTPDATASET"
-    doPart "h" "htSample" "htpDataset.py -d samples" "ingest/htp/datasetSample/datasetSampleMetaDataDefinition.json" '"sampleTitle"' "HTPDATASAMPLE"
+    #doPart "h" "htExperiment" "htpDataset.py -d experiments" "ingest/htp/dataset/datasetMetaDataDefinition.json" '"datasetId"' "HTPDATASET"
+    #doPart "h" "htSample" "htpDataset.py -d samples" "ingest/htp/datasetSample/datasetSampleMetaDataDefinition.json" '"sampleTitle"' "HTPDATASAMPLE"
     doPart "p" "phenotype" "diseasePheno.py -p" "ingest/phenotype/phenotypeMetaDataDefinition.json" '"objectId"' "PHENOTYPE"
-    doPart "d" "disease" "diseasePheno.py -d" "ingest/disease/diseaseMetaDataDefinition.json" '"DOid"' "DAF"
+    #doPart "d" "disease" "diseasePheno.py -d" "ingest/disease/diseaseMetaDataDefinition.json" '"DOid"' "DAF"
     doPart "f" "GFF" "http://www.informatics.jax.org/downloads/mgigff3/MGI.agr.gff3.gz" "" "curie=" "GFF"
     #doPart "t" "assembly" "" "" "" "FASTA"
 }
